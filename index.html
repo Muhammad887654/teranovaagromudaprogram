@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agro Muda | TERRANOVA × QAF UM Bandung</title>
+  <meta name="description" content="Kelas dan kunjungan agrowisata untuk anak muda Bandung. Kolaborasi edukasi TERRANOVA dan QAF UM Bandung.">
+  <meta property="og:title" content="Agro Muda: Dari Tanah, Berdaya untuk Negeri">
+  <meta property="og:description" content="Belajar agrowisata bersama TERRANOVA dan QAF UM Bandung.">
+  <meta property="og:type" content="website">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito untuk keterbacaan modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#1e522d',
+              leaf: '#2f6b3a',
+              soil: '#7a4a2a',
+              gold: '#d49b27',
+              cream: '#faf8f2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --leaf: #1e522d;
+      --leaf-light: #2f6b3a;
+      --soil: #7a4a2a;
+      --gold: #d49b27;
+      --bg: #f6f3e8;
+      --ink: #1c2618;
+      --card: rgba(255, 254, 248, 0.88);
+      --border: rgba(30, 82, 45, 0.14);
+      --sky: #d5e8dc;
+      --water: #4d9db0;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --leaf: #7ec488;
+        --leaf-light: #96d69f;
+        --soil: #d6a079;
+        --gold: #f0be4d;
+        --bg: #171c16;
+        --ink: #f2efe4;
+        --card: rgba(30, 38, 29, 0.88);
+        --border: rgba(126, 196, 136, 0.18);
+        --sky: #253629;
+        --water: #3f7381;
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 84px; }
+    
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Nunito', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Latar belakang 3D & SVG Fallback */
+    #fallback, #gl {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    #gl { pointer-events: none; }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Navigasi */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    /* Tombol Kustom */
+    .btn-primary {
+      background-color: var(--leaf);
+      color: var(--bg);
+      border: 2px solid var(--leaf);
+      border-radius: 9999px;
+      padding: 0.65rem 1.4rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 16px -4px rgba(30, 82, 45, 0.35);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--ink);
+      border: 2px solid var(--leaf);
+      border-radius: 9999px;
+      padding: 0.65rem 1.4rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background-color: var(--leaf);
+      color: var(--bg);
+    }
+
+    /* Form Controls */
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--leaf);
+      box-shadow: 0 0 0 3px rgba(47, 107, 58, 0.2);
+    }
+    .form-input[aria-invalid="true"] {
+      border-color: #dc2626;
+    }
+
+    /* Opsi Kuis & Survei */
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 0.75rem 1.15rem;
+      margin: 0.5rem 0;
+      border: 1.5px solid var(--border);
+      border-radius: 1rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--leaf);
+      transform: translateX(4px);
+    }
+    .opt-btn[aria-pressed="true"] {
+      background-color: var(--leaf);
+      border-color: var(--leaf);
+      color: var(--bg);
+    }
+
+    /* Kartu Flip 3D */
+    .flip-card {
+      perspective: 1000px;
+      min-height: 210px;
+      border: 0;
+      background: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+    .flip-inner {
+      display: grid;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform: rotateX(var(--x, 0)) rotateY(var(--y, 0));
+    }
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background-color: var(--leaf) !important;
+      color: var(--bg) !important;
+    }
+    .flip-card[aria-pressed="true"] .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    /* Progress Bar */
+    progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      appearance: none;
+    }
+    progress::-webkit-progress-bar {
+      background-color: var(--border);
+      border-radius: 999px;
+    }
+    progress::-webkit-progress-value {
+      background-color: var(--leaf);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Animasi Ikon */
+    .spin-slow {
+      display: inline-block;
+      animation: floatSpin 4s ease-in-out infinite;
+    }
+    @keyframes floatSpin {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-8px) rotate(5deg); }
+    }
+
+    /* Dialog Modal */
+    dialog {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      max-width: 540px;
+      width: calc(100% - 2rem);
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar Belakang SVG Fallback -->
+  <svg id="fallback" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="800" style="fill:var(--sky)"/>
+    <circle cx="310" cy="130" r="46" style="fill:var(--gold); opacity:0.85"/>
+    <path d="M0 560Q150 470 400 540V800H0Z" style="fill:var(--leaf); opacity:0.85"/>
+    <path d="M0 630Q200 560 400 640V800H0Z" style="fill:var(--soil); opacity:0.9"/>
+    <path d="M0 710Q180 650 400 720V800H0Z" style="fill:var(--leaf)"/>
+  </svg>
+
+  <!-- Navigasi Utama dengan Logo TERRANOVA -->
+  <header class="navbar">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo Brand TERRANOVA × QAF -->
+      <a href="#hero" class="flex items-center gap-3 no-underline group focus:outline-none" aria-label="Beranda TERRANOVA × QAF">
+        <!-- SVG Logo Rekonstruksi Presisi dari Referensi -->
+        <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Terranova">
+          <defs>
+            <clipPath id="emblemClip">
+              <path d="M100 16 L132 54 L144 40 L184 96 C184 148 146 184 100 184 C54 184 16 148 16 96 L56 44 L66 56 L100 16 Z"/>
+            </clipPath>
+          </defs>
+          <!-- Bingkai Emas Luar -->
+          <path d="M100 13 L132 51 L144 37 L187 96 C187 150 148 187 100 187 C52 187 13 150 13 96 L56 41 L66 53 L100 13 Z" fill="#1e522d" stroke="#c59b27" stroke-width="4.5" stroke-linejoin="round"/>
+          
+          <g clip-path="url(#emblemClip)">
+            <!-- Puncak Gunung Salju / Cahaya -->
+            <path d="M100 22 L76 66 L91 58 L98 74 L106 58 L118 68 Z" fill="#faf8f2"/>
+            <path d="M144 45 L128 70 L139 64 L145 77 L156 67 Z" fill="#faf8f2"/>
+            <path d="M62 66 L44 96 L78 96 L86 78 L98 92 L112 72 L134 96 L166 96 L146 72" fill="#faf8f2" opacity="0.95"/>
+
+            <!-- Garis Terasering Lahan Pertanian -->
+            <path d="M12 104 Q75 96 188 104" stroke="#faf8f2" stroke-width="3.5" fill="none"/>
+            <path d="M12 116 Q85 106 188 116" stroke="#faf8f2" stroke-width="3.5" fill="none"/>
+            <path d="M16 130 Q95 112 184 134" stroke="#faf8f2" stroke-width="4" fill="none"/>
+            <path d="M24 146 Q100 120 176 150" stroke="#faf8f2" stroke-width="4.5" fill="none"/>
+            <path d="M40 164 Q102 132 162 166" stroke="#faf8f2" stroke-width="5" fill="none"/>
+            <path d="M64 178 Q104 148 142 178" stroke="#faf8f2" stroke-width="5" fill="none"/>
+
+            <!-- Monogram TN dengan Outline -->
+            <g stroke="#faf8f2" stroke-width="7" stroke-linejoin="round">
+              <path d="M48 76 H104 V88 H84 V142 H68 V88 H48 Z"/>
+              <path d="M104 142 V76 H118 L142 116 V76 H156 V142 H142 L118 102 V142 Z"/>
+            </g>
+            <g fill="#1e522d">
+              <path d="M48 76 H104 V88 H84 V142 H68 V88 H48 Z"/>
+              <path d="M104 142 V76 H118 L142 116 V76 H156 V142 H142 L118 102 V142 Z"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="leading-tight">
+          <div class="font-heading font-extrabold text-base sm:text-lg tracking-wide" style="color: var(--leaf);">
+            TERRANOVA <span class="font-normal opacity-60">×</span> QAF
+          </div>
+          <div class="text-[11px] font-semibold tracking-wider uppercase opacity-75">
+            Where Land Meets Opportunity
+          </div>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi Desktop & Mobile -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-3" aria-label="Navigasi Utama">
+        <a href="#apa" class="px-3 py-2 rounded-full font-bold text-sm hover:bg-black/5 dark:hover:bg-white/10 transition">Belajar</a>
+        <a href="#kalender" class="px-3 py-2 rounded-full font-bold text-sm hover:bg-black/5 dark:hover:bg-white/10 transition">Jadwal</a>
+        <a href="#faq" class="px-3 py-2 rounded-full font-bold text-sm hover:bg-black/5 dark:hover:bg-white/10 transition">FAQ</a>
+        <button id="fx" type="button" class="btn-outline text-xs sm:text-sm !py-1.5 !px-3.5 !min-h-[38px]" aria-pressed="false">
+          Efek 3D: Mati
+        </button>
+        <a href="#daftar" class="btn-primary text-xs sm:text-sm !py-1.5 !px-4 !min-h-[38px]">
+          Daftar
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="pb-16">
+    <!-- HERO SECTION -->
+    <section id="hero" class="max-w-5xl mx-auto px-4 pt-8 pb-16 min-h-[82vh] flex items-center" data-cam="0">
+      <div class="glass-card p-6 sm:p-10 max-w-2xl">
+        <!-- Badge Identitas & Logo Lengkap -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-5" style="background: rgba(212, 155, 39, 0.18); color: var(--ink);">
+          <span class="w-2 h-2 rounded-full" style="background: var(--leaf);"></span>
+          Program Kolaborasi Edukasi Bandung Raya
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.12] mb-5">
+          Dari Tanah, Berdaya untuk Negeri.
+        </h1>
+        
+        <p class="text-base sm:text-lg opacity-90 leading-relaxed mb-7">
+          Kelas praktis dan kunjungan agrowisata untuk anak muda Bandung. Kolaborasi <strong>TERRANOVA International Company</strong> bersama <strong>QAF UM Bandung</strong>.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5 mb-6">
+          <a href="#daftar" class="btn-primary text-base">Daftar Kelas Gratis</a>
+          <a href="#kuis" class="btn-outline text-base">Coba Kuis 2 Menit</a>
+        </div>
+
+        <div class="pt-4 border-t text-xs sm:text-sm opacity-80 flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-color: var(--border);">
+          <span><strong>TERRANOVA:</strong> Where Land Meets Opportunity</span>
+          <span><strong>QAF:</strong> Berilmu, beramal, beraksi nyata</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASALAH YANG INGIN DIJAWAB -->
+    <section id="masalah" class="max-w-5xl mx-auto px-4 py-12" data-cam="1">
+      <div class="glass-card p-6 sm:p-8 mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Latar Belakang</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Masalah yang ingin kami jawab</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <article class="glass-card p-6">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl mb-4" style="background: rgba(212, 155, 39, 0.2);">🧭</div>
+          <h3 class="text-xl font-bold mb-2">Wisatawan bingung</h3>
+          <p class="opacity-85 text-sm sm:text-base">Sulit memilih pengalaman agrowisata yang autentik, edukatif, dan dikelola secara tepercaya.</p>
+        </article>
+        <article class="glass-card p-6">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl mb-4" style="background: rgba(47, 107, 58, 0.18);">🌾</div>
+          <h3 class="text-xl font-bold mb-2">Petani terisolasi</h3>
+          <p class="opacity-85 text-sm sm:text-base">Pengelola kebun lokal sering kali kurang terhubung langsung dengan ekosistem pasar wisata edukasi.</p>
+        </article>
+        <article class="glass-card p-6">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl mb-4" style="background: rgba(122, 74, 42, 0.18);">🚀</div>
+          <h3 class="text-xl font-bold mb-2">Anak muda butuh jalur</h3>
+          <p class="opacity-85 text-sm sm:text-base">Kesempatan belajar langsung di lapangan dan merintis usaha di sektor pertanian masih terbatas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- APA ITU AGROWISATA (SCROLLYTELLING) -->
+    <section id="apa" class="max-w-5xl mx-auto px-4 py-12">
+      <div class="glass-card p-6 sm:p-8 mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Pilar Pembelajaran</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Apa itu agrowisata?</h2>
+      </div>
+
+      <div class="space-y-8">
+        <div class="glass-card p-6 sm:p-8 max-w-xl" data-cam="2" style="margin-bottom: 24vh;">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: var(--leaf); color: var(--bg);">Tahap 01</span>
+          <h3 class="text-2xl font-extrabold mb-2">1. Lahan Produktif</h3>
+          <p class="opacity-90 mb-3">Kebun yang tetap aktif berproduksi menjadi ruang belajar hidup. Tanaman stroberi, teh, dan sayuran hidroponik dirawat langsung oleh petani lokal.</p>
+          <p class="text-xs opacity-65 italic">Catatan: Data lokasi kebun mitra Bandung Raya sedang dalam tahap verifikasi akhir.</p>
+        </div>
+
+        <div class="glass-card p-6 sm:p-8 max-w-xl md:ml-auto" data-cam="3" style="margin-bottom: 24vh;">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: var(--soil); color: #fff;">Tahap 02</span>
+          <h3 class="text-2xl font-extrabold mb-2">2. Pengalaman Langsung</h3>
+          <p class="opacity-90 mb-3">Pengunjung tidak sekadar berfoto, melainkan ikut memahami siklus tanam, etika kebun, dan memetik hasil panen dengan pendampingan pengelola lahan.</p>
+          <p class="text-xs opacity-65 italic">Kurikulum disusun bersama praktisi lapangan dan fasilitator QAF.</p>
+        </div>
+
+        <div class="glass-card p-6 sm:p-8 max-w-xl" data-cam="4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: var(--gold); color: #1c2618;">Tahap 03</span>
+          <h3 class="text-2xl font-extrabold mb-2">3. Dampak Ekonomi Warga</h3>
+          <p class="opacity-90 mb-3">Setiap kunjungan dirancang membuka peluang ekonomi baru bagi warga sekitar: jasa pemandu lokal, produk olahan pascapanen, hingga pemberdayaan warung desa.</p>
+        </div>
+      </div>
+
+      <div id="tip" role="status" class="glass-card p-4 sm:p-5 mt-8 flex items-center gap-3 text-sm border-l-4" style="border-left-color: var(--gold);">
+        <span class="text-xl">💡</span>
+        <span><strong>Interaksi Taman 3D:</strong> Aktifkan Efek 3D di pojok kanan atas, lalu sentuh atau arahkan kursor ke petak stroberi (merah), teh (hijau), atau sayuran hidroponik (kuning muda) di latar belakang.</span>
+      </div>
+    </section>
+
+    <!-- KENAPA ANAK MUDA (FLIP CARDS) -->
+    <section id="muda" class="max-w-5xl mx-auto px-4 py-12" data-cam="3">
+      <div class="glass-card p-6 sm:p-8 mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Peran Generasi Muda</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Kenapa anak muda?</h2>
+        <p class="text-sm opacity-80 mt-1">Ketuk atau arahkan kursor pada kartu di bawah untuk melihat detail jalur kontribusi.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5" id="paths"></div>
+      <blockquote class="glass-card p-6 mt-6 border-l-4 italic text-sm sm:text-base" style="border-left-color: var(--leaf);">
+        “Pertanian masa depan membutuhkan energi, kreativitas digital, dan kepedulian sosial mahasiswa untuk mendampingi petani berdaya.”
+        <footer class="not-italic font-bold text-xs mt-2 opacity-75">— Pengurus QAF UM Bandung (kutipan ilustratif program)</footer>
+      </blockquote>
+    </section>
+
+    <!-- KUIS INTERAKTIF -->
+    <section id="kuis" class="max-w-5xl mx-auto px-4 py-12" data-cam="2">
+      <div class="glass-card p-6 sm:p-8">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Tes Minat Singkat</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Kenali Profil Agrowisatamu</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: rgba(47, 107, 58, 0.15);">⏱️ ± 2 Menit</span>
+        </div>
+        <div id="quiz" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- JADWAL KELAS & KUNJUNGAN -->
+    <section id="kalender" class="max-w-5xl mx-auto px-4 py-12" data-cam="1">
+      <div class="glass-card p-6 sm:p-8 mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Agenda Terdekat</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Kelas dan kunjungan</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5" id="cal">
+        <div class="glass-card p-6">Memuat jadwal…</div>
+      </div>
+      <p class="glass-card p-4 mt-5 text-xs sm:text-sm opacity-85">
+        ℹ️ Jadwal dan kuota di atas merupakan simulasi pembukaan gelombang awal. Setiap agenda lapangan menjamin jeda waktu salat dan istirahat yang memadai.
+      </p>
+    </section>
+
+    <!-- FORMULIR PENDAFTARAN -->
+    <section id="daftar" class="max-w-5xl mx-auto px-4 py-12" data-cam="1">
+      <form class="glass-card p-6 sm:p-8" id="reg" novalidate>
+        <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Registrasi Peserta</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-6">Daftar kelas atau kunjungan</h2>
+        
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-4">
+          <div>
+            <label for="nama" class="block font-bold text-sm mb-1.5">Nama Lengkap</label>
+            <input id="nama" class="form-input" autocomplete="name" placeholder="Contoh: Raka Pratama">
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-1" id="e-nama"></span>
+          </div>
+          
+          <div>
+            <label for="status" class="block font-bold text-sm mb-1.5">Status</label>
+            <select id="status" class="form-input">
+              <option value="">Pilih status peserta</option>
+              <option>Mahasiswa</option>
+              <option>Umum</option>
+            </select>
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-1" id="e-status"></span>
+          </div>
+
+          <div>
+            <label for="asal" class="block font-bold text-sm mb-1.5">Asal Kampus atau Instansi</label>
+            <input id="asal" class="form-input" placeholder="Contoh: UM Bandung / Komunitas">
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-1" id="e-asal"></span>
+          </div>
+
+          <div>
+            <label for="wa_" class="block font-bold text-sm mb-1.5">Nomor WhatsApp</label>
+            <input id="wa_" class="form-input" type="tel" placeholder="08xxxxxxxxxx">
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-1" id="e-wa_"></span>
+          </div>
+
+          <div>
+            <label for="email" class="block font-bold text-sm mb-1.5">Alamat Email</label>
+            <input id="email" class="form-input" type="email" placeholder="nama@email.com">
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-1" id="e-email"></span>
+          </div>
+
+          <div>
+            <label for="sesi" class="block font-bold text-sm mb-1.5">Pilihan Sesi</label>
+            <select id="sesi" class="form-input"></select>
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-1" id="e-sesi"></span>
+          </div>
+        </div>
+
+        <!-- Honeypot anti-spam -->
+        <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
+
+        <div class="mt-4">
+          <label class="inline-flex items-start gap-3 cursor-pointer text-sm">
+            <input type="checkbox" id="setuju" class="mt-1 w-4 h-4 accent-emerald-700">
+            <span>Saya setuju data ini dipakai untuk keperluan pendaftaran dan koordinasi program, sesuai <a href="#privasi" class="underline font-bold">kebijakan privasi</a>.</span>
+          </label>
+          <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-1" id="e-setuju"></span>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn-primary w-full sm:w-auto">Kirim Pendaftaran</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SURVEI RISET PROGRAM -->
+    <section id="survei" class="max-w-5xl mx-auto px-4 py-12" data-cam="1">
+      <div class="glass-card p-6 sm:p-8">
+        <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Riset Kebutuhan</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-4">Survei 3 menit</h2>
+        <div id="sv"></div>
+      </div>
+    </section>
+
+    <!-- EKOSISTEM TERRANOVA -->
+    <section id="terranova" class="max-w-5xl mx-auto px-4 py-12" data-cam="4">
+      <div class="glass-card p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Ekosistem Platform</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-3">Kenali TERRANOVA</h2>
+            <p class="opacity-90 mb-3">Platform terintegrasi dengan tiga modul utama: <strong>Wisata</strong>, <strong>Agri-Pack</strong>, dan <strong>PropertyStay</strong>.</p>
+            <p class="text-sm opacity-80">Paket kemitraan <strong>TERRANOVA LITE (Rp 450.000)</strong> sedang dipersiapkan untuk pengelola lahan dan pegiat agrowisata pemula.</p>
+          </div>
+
+          <form id="wl" class="w-full md:w-80 p-5 rounded-2xl border" style="border-color: var(--border); background: var(--bg);" novalidate>
+            <label for="wle" id="wll" class="block font-bold text-sm mb-2">Daftar tunggu paket (email saja)</label>
+            <input id="wle" type="email" class="form-input mb-1" placeholder="emailkamu@domain.com">
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem]" id="e-wle" role="alert"></span>
+            <button type="submit" class="btn-outline w-full mt-1 text-sm">Masuk Daftar Tunggu</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUARA KOMUNITAS -->
+    <section id="suara" class="max-w-5xl mx-auto px-4 py-12" data-cam="4">
+      <div class="glass-card p-6 sm:p-8 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Suara petani dan komunitas</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-bold mb-2">🌱 Petani Mitra</h3>
+          <p class="text-sm opacity-80">Profil petani pengelola kebun stroberi dan sayuran Bandung Raya sedang dalam tahap kurasi dan konfirmasi publikasi.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-bold mb-2">🎓 Pengurus QAF</h3>
+          <p class="text-sm opacity-80">Tim fasilitator mahasiswa UM Bandung yang menjembatani edukasi lapangan dan pengabdian masyarakat.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-bold mb-2">📍 Rencana Kunjungan</h3>
+          <p class="text-sm opacity-80">Pemetaan titik lokasi kunjungan edukasi di kawasan Bandung Raya sedang difinalisasi bersama mitra lokal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPARANSI PROGRAM -->
+    <section id="transparansi" class="max-w-5xl mx-auto px-4 py-12" data-cam="4">
+      <div class="glass-card p-6 sm:p-8 border-2" style="border-color: var(--gold);">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Transparansi program</h2>
+        <p class="font-bold text-base mb-4 p-3 rounded-xl" style="background: rgba(212, 155, 39, 0.16);">
+          Program ini adalah kolaborasi edukasi. Tidak ada kewajiban membeli produk atau paket berbayar apa pun untuk mengikuti kelas awal.
+        </p>
+        <ul class="space-y-2 text-sm sm:text-base opacity-90">
+          <li><strong>Penyelenggara:</strong> TERRANOVA International Company dan QAF UM Bandung.</li>
+          <li><strong>Manfaat Peserta:</strong> Materi pembelajaran agrowisata, jejaring komunitas, dan kesempatan kunjungan lapangan.</li>
+          <li><strong>Perlindungan Data:</strong> Digunakan khusus untuk pendaftaran dan riset internal program, disimpan maksimal 12 bulan, serta tidak dibagikan kepada pihak ketiga tanpa izin.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-5xl mx-auto px-4 py-12" data-cam="4">
+      <div class="glass-card p-6 sm:p-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">Pertanyaan umum (FAQ)</h2>
+        <div id="faqs" class="divide-y" style="border-color: var(--border);"></div>
+      </div>
+    </section>
+
+    <!-- PENUTUP / FOOTER -->
+    <footer class="max-w-5xl mx-auto px-4 pt-6" data-cam="5" id="penutup">
+      <div class="glass-card p-6 sm:p-10 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Mulai dari belajar dulu</h2>
+          <p class="text-sm opacity-85 mb-4">Ikuti perkembangan program melalui kanal resmi kami:</p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-4 text-sm font-bold">
+            <a href="https://instagram.com/qaf_umb" rel="noopener" target="_blank" class="underline hover:opacity-75">@qaf_umb</a>
+            <a href="https://instagram.com/terranovaplatform" rel="noopener" target="_blank" class="underline hover:opacity-75">@terranovaplatform</a>
+            <a href="#privasi" class="underline hover:opacity-75">Kebijakan Privasi</a>
+          </div>
+        </div>
+        <a href="#daftar" class="btn-primary shrink-0">Daftar Kelas Gratis</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- HALAMAN TERIMA KASIH -->
+  <section id="terima-kasih" class="max-w-2xl mx-auto px-4 py-16" hidden>
+    <div class="glass-card p-8 text-center" id="thanks"></div>
+  </section>
+
+  <!-- DIALOG KEBIJAKAN PRIVASI -->
+  <dialog id="privasi">
+    <h2 class="text-xl font-extrabold mb-3">Kebijakan Privasi (Pratinjau)</h2>
+    <p class="text-sm opacity-90 mb-3 leading-relaxed">
+      Data nama, kontak WhatsApp, email, dan jawaban survei digunakan semata-mata untuk penyelenggaraan kelas, koordinasi kunjungan, dan riset pengembangan program Agro Muda. Masa simpan data paling lama 12 bulan dan tidak diperjualbelikan atau dibagikan ke pihak ketiga tanpa persetujuan.
+    </p>
+    <p class="text-xs opacity-75 p-3 rounded-xl mb-5" style="background: rgba(47, 107, 58, 0.12);">
+      <strong>Catatan Mode Pratinjau:</strong> Pada tampilan pratinjau ini, data disimpan sementara di memori peramban Anda.
+    </p>
+    <form method="dialog" class="text-right">
+      <button class="btn-primary text-sm">Mengerti & Tutup</button>
+    </form>
+  </dialog>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="glass-card p-4 text-sm font-bold text-center shadow-xl border-2" style="position:fixed; left:16px; right:16px; bottom:88px; margin:auto; max-width:420px; z-index:50; border-color: var(--leaf);" role="status" hidden></div>
+
+  <!-- COOKIE / ANALYTICS CONSENT -->
+  <div id="consent" class="glass-card p-4 text-xs sm:text-sm shadow-lg" style="position:fixed; z-index:45; right:12px; bottom:12px; max-width:340px;">
+    <p class="font-semibold mb-2.5">Izinkan pencatatan analitik anonim untuk meningkatkan kualitas halaman ini?</p>
+    <div class="flex gap-2">
+      <button class="btn-primary !py-1.5 !px-3.5 !min-h-[36px] text-xs" data-c="1">Setuju</button>
+      <button class="btn-outline !py-1.5 !px-3.5 !min-h-[36px] text-xs" data-c="0">Tolak</button>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTONS -->
+  <div id="wa" style="position:fixed; left:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:40;" class="flex gap-2">
+    <button type="button" class="btn-primary !py-2 !px-3.5 text-xs sm:text-sm shadow-lg" data-wa="0">💬 WA QAF</button>
+    <button type="button" class="btn-primary !py-2 !px-3.5 text-xs sm:text-sm shadow-lg" data-wa="1">💬 WA TERRANOVA</button>
+  </div>
+
+  <!-- DEBUG PANEL (Shift + D) -->
+  <div id="debug" class="glass-card p-4 text-xs" style="position:fixed; z-index:50; left:12px; top:80px; max-width:360px; max-height:70vh; overflow:auto;" hidden></div>
+
+  <script>
+    /* KONFIGURASI UTAMA */
+    const CONFIG = {
+      enable3D: true,
+      endpoint: '', // Tempel URL Google Apps Script Web App di sini jika sudah siap produksi
+      wa: ['6288991709047', '6283172757463'], // Format 628xxxx: [Admin QAF, Admin TERRANOVA]
+      sessions: [
+        { t: 'Kelas Dasar Agrowisata', l: 'Daring (Zoom Meeting)', d: 14, q: 100 },
+        { t: 'Workshop Panen & Pascapanen', l: 'Bandung Raya (lokasi menyusul)', d: 21, q: 30 },
+        { t: 'Kunjungan Lapangan Bandung Raya', l: 'Kebun Mitra Bandung Raya', d: 35, q: 25 }
+      ],
+      paths: [
+        ['Belajar', 'Kelas & Materi Dasar', 'Kenali konsep agrowisata berkelanjutan, manajemen lahan, dan etika berkunjung ke desa.'],
+        ['Beraksi', 'Kunjungan & Bakti Petani', 'Turun langsung ke lahan pertanian, belajar praktik budidaya, dan bantu warga sesuai arahan.'],
+        ['Berkarya', 'Konten & Rintisan Usaha', 'Ceritakan potensi kebun lewat media kreatif dan rancang model usaha olahan panen.']
+      ],
+      /* opsi: [teks, profil] 0=Penjelajah 1=Pembelajar 2=Pewirausaha */
+      quiz: [
+        ['Akhir pekan idealmu di kebun?', ['Menjelajah jalur & spot baru', 0], ['Ikut kelas singkat budidaya', 1], ['Melihat cara hasil panen dijual', 2]],
+        ['Apa yang paling bikin kamu penasaran?', ['Cara tanaman tumbuh subur', 1], ['Peluang usaha produk olahan', 2], ['Desa wisata yang belum pernah didatangi', 0]],
+        ['Peran favoritmu dalam sebuah tim?', ['Mengatur strategi penjualan', 2], ['Mencari rute & dokumentasi', 0], ['Mencatat & melakukan riset', 1]],
+        ['Oleh-oleh terbaik setelah kunjungan?', ['Foto & cerita perjalanan', 0], ['Pengetahuan & skill baru', 1], ['Kontak pemasok lokal', 2]],
+        ['Saat musim panen tiba, kamu ingin…', ['Tahu cara menjaga mutu panen', 1], ['Mengemas produk untuk pembeli', 2], ['Keliling melihat seluruh prosesnya', 0]],
+        ['Setelah ikut program ini, kamu ingin…', ['Membuat produk atau jasa agro', 2], ['Mengunjungi kebun mitra lain', 0], ['Memperdalam ilmu pertanian', 1]]
+      ],
+      profiles: [
+        ['Penjelajah', 'Kamu belajar paling cepat dengan datang langsung, mengamati ekosistem, dan berinteraksi di lapangan.', '🧭', 2],
+        ['Pembelajar', 'Kamu suka memahami konsep dan fondasi ilmunya secara mendalam sebelum turun praktik.', '🌱', 0],
+        ['Pewirausaha', 'Kamu jeli melihat hasil panen dan potensi desa sebagai peluang nilai tambah ekonomi.', '🧺', 1]
+      ],
+      survey: [
+        ['Berapa usiamu saat ini?', 'n'],
+        ['Apa status kesibukanmu?', ['Mahasiswa', 'Pekerja', 'Wirausaha', 'Lainnya']],
+        ['Di mana domisilimu sekarang?', ['Bandung Raya', 'Jawa Barat lainnya', 'Luar Jawa Barat']],
+        ['Seberapa familier kamu dengan agrowisata? (1 = Awam, 5 = Sangat Paham)', 's'],
+        ['Apakah kamu pernah mengikuti kegiatan agrowisata sebelumnya?', ['Ya', 'Tidak']],
+        ['Seberapa besar minatmu mengikuti kelas/kunjungan ini? (1 - 5)', 's'],
+        ['Apa hambatan terbesarmu untuk ikut agrowisata?', ['Biaya', 'Jarak lokasi', 'Ketersediaan waktu', 'Kurang informasi', 'Keamanan', 'Lainnya']],
+        ['Dari mana kamu mengetahui informasi program ini?', ['Instagram', 'TikTok', 'WhatsApp', 'YouTube', 'Teman / Kampus']],
+        ['Berapa anggaran maksimal yang wajar per kunjungan (Rp)?', 'n'],
+        ['Format kegiatan mana yang paling kamu minati?', ['Kelas daring', 'Workshop praktik', 'Kunjungan lapangan', 'Program volunteer']],
+        ['Seberapa percaya kamu pada dampak kolaborasi komunitas & petani? (1 - 5)', 's'],
+        ['Apakah kamu tertarik jika tersedia paket pendampingan lanjutan?', ['Ya', 'Mungkin', 'Tidak']]
+      ],
+      faq: [
+        ['Berapa biaya untuk mengikuti program ini?', 'Sesi kelas pengenalan awal direncanakan gratis bagi peserta terpilih. Apabila terdapat biaya operasional untuk kunjungan lapangan khusus, informasi akan diumumkan secara transparan sebelum pendaftaran.'],
+        ['Siapa saja yang boleh mendaftar?', 'Terbuka untuk mahasiswa dan masyarakat umum, khususnya anak muda yang berdomisili di wilayah Bandung Raya dan sekitarnya.'],
+        ['Di mana lokasi kegiatannya?', 'Kombinasi kelas daring dan kunjungan langsung ke kebun mitra di Bandung Raya. Titik kumpul dan alamat lengkap akan dikirimkan kepada peserta terdaftar.'],
+        ['Bagaimana pengaturan waktu salat dan etika selama kunjungan?', 'Setiap agenda lapangan wajib menyediakan jeda waktu salat yang memadai. Peserta diharapkan menjaga adab, kelestarian tanaman, serta menghormati kearifan warga lokal.'],
+        ['Apakah data pribadi saya aman?', 'Data hanya digunakan untuk keperluan administrasi kelas dan riset internal program Agro Muda, serta tidak dibagikan kepada pihak luar tanpa persetujuan Anda.'],
+        ['Bagaimana cara menghubungi panitia jika ada kendala?', 'Anda dapat menghubungi kami melalui tombol WhatsApp di pojok layar (WA QAF: 0889-9270-9047, WA TERRANOVA: 0852-1109-6114) atau pesan langsung Instagram @qaf_umb dan @terranovaplatform.']
+      ],
+      count: { high: 90, low: 45 }
+    };
+
+    /* UTILITIES & STATE */
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const q = new URLSearchParams(location.search);
+    const utm = {};
+    ['source', 'medium', 'campaign'].forEach(k => utm['utm_' + k] = q.get('utm_' + k) || 'langsung');
+
+    const S = { reg: [], survey: [], wait: [], consent: false, last: null };
+    const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => t.hidden = true, 4200);
+    }
+
+    function track(event, data = {}) {
+      if (!S.consent) return;
+      (window.dataLayer = window.dataLayer || []).push({ event, ...data, ...utm });
+      debug();
+    }
+
+    const isMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const cleanPhone = v => v.replace(/[\s-]/g, '').replace(/^\+628/, '08');
+
+    /* RENDER KARTU JALUR (FLIP CARDS) */
+    $('#paths').innerHTML = CONFIG.paths.map(p => `
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-inner">
+          <span class="flip-face glass-card p-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider opacity-65">Jalur Kontribusi</span>
+              <h3 class="text-2xl font-extrabold mt-1 mb-2">${p[0]}</h3>
+              <p class="font-semibold opacity-90">${p[1]}</p>
+            </div>
+            <span class="text-xs font-bold mt-4 inline-flex items-center gap-1 opacity-75">
+              Ketuk untuk detail ↻
+            </span>
+          </span>
+          <span class="flip-face flip-back glass-card p-6">
+            <div>
+              <h3 class="text-xl font-extrabold mb-2">${p[0]}</h3>
+              <p class="text-sm sm:text-base leading-relaxed">${p[2]}</p>
+            </div>
+            <span class="text-xs font-bold mt-4 opacity-80">Ketuk untuk kembali ↺</span>
+          </span>
+        </span>
+      </button>
+    `).join('');
+
+    $$('.flip-card').forEach(b => {
+      b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      b.onpointermove = e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = b.getBoundingClientRect();
+        if (b.getAttribute('aria-pressed') !== 'true') {
+          b.style.setProperty('--y', ((e.clientX - r.left) / r.width - 0.5) * 10 + 'deg');
+          b.style.setProperty('--x', -((e.clientY - r.top) / r.height - 0.5) * 10 + 'deg');
+        }
+      };
+      b.onpointerleave = () => {
+        b.style.removeProperty('--x');
+        b.style.removeProperty('--y');
+      };
+    });
+
+    /* LOGIKA KUIS INTERAKTIF */
+    let qi = -1, score = [0, 0, 0];
+    function quiz() {
+      const el = $('#quiz');
+      if (qi < 0) {
+        el.innerHTML = `
+          <p class="opacity-90 mb-5">Jawab 6 pertanyaan ringan berikut untuk mengetahui gaya belajarmu dan sesi Agro Muda yang paling pas untukmu.</p>
+          <button type="button" class="btn-primary" id="qs">Mulai Kuis Sekarang</button>
+        `;
+        $('#qs').onclick = () => { qi = 0; score = [0, 0, 0]; track('quiz_start'); quiz(); };
+        return;
+      }
+      if (qi < CONFIG.quiz.length) {
+        const [t, ...o] = CONFIG.quiz[qi];
+        el.innerHTML = `
+          <div class="mb-4">
+            <div class="flex justify-between text-xs font-bold mb-1.5 opacity-75">
+              <span>Pertanyaan ${qi + 1} dari ${CONFIG.quiz.length}</span>
+              <span>${Math.round((qi / CONFIG.quiz.length) * 100)}%</span>
+            </div>
+            <progress max="6" value="${qi}" aria-label="Kemajuan kuis"></progress>
+          </div>
+          <h3 class="text-xl font-bold mb-3">${t}</h3>
+          <div>${o.map(x => `<button type="button" class="opt-btn" data-p="${x[1]}">${x[0]}</button>`).join('')}</div>
+        `;
+        el.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {
+          score[b.dataset.p]++;
+          qi++;
+          if (qi === 6) track('quiz_complete');
+          quiz();
+        });
+        return;
+      }
+      const max = Math.max(...score);
+      const w = score[1] === max ? 1 : score.indexOf(max);
+      const [n, d, icon, s] = CONFIG.profiles[w];
+      el.innerHTML = `
+        <div class="p-5 rounded-2xl border mb-5" style="border-color: var(--border); background: var(--bg);">
+          <div class="text-5xl spin-slow mb-3" aria-hidden="true">${icon}</div>
+          <span class="text-xs font-extrabold uppercase tracking-wider opacity-70">Hasil Profil Kamu</span>
+          <h3 class="text-2xl font-extrabold mt-0.5 mb-2">${n}</h3>
+          <p class="opacity-90 mb-4">${d}</p>
+          <div class="p-3 rounded-xl text-sm" style="background: rgba(47, 107, 58, 0.12);">
+            Rekomendasi Sesi: <strong>${CONFIG.sessions[s].t}</strong>
+          </div>
+        </div>
+        <div class="max-w-md mb-4">
+          <label for="qc" class="block font-bold text-xs mb-1">Isi WhatsApp atau email (opsional, otomatis terisi ke form)</label>
+          <input id="qc" class="form-input" placeholder="08xx atau nama@email.com">
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" class="btn-primary" id="qr">Daftar Sesi Ini</button>
+          <button type="button" class="btn-outline" id="qa">Ulangi Kuis</button>
+        </div>
+      `;
+      $('#qa').onclick = () => { qi = -1; quiz(); };
+      $('#qr').onclick = () => {
+        const c = $('#qc').value.trim();
+        if (c) $(c.includes('@') ? '#email' : '#wa_').value = c;
+        pick(s);
+      };
+    }
+
+    /* KALENDER & JADWAL SESI */
+    const dates = CONFIG.sessions.map(s => {
+      const d = new Date();
+      d.setDate(d.getDate() + s.d);
+      return d;
+    });
+    const left = CONFIG.sessions.map(s => s.q);
+    const fmt = d => d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+    function calendar() {
+      $('#cal').innerHTML = CONFIG.sessions.map((s, i) => `
+        <article class="glass-card p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-3" style="background: rgba(47, 107, 58, 0.14);">Sesi ${i + 1}</span>
+            <h3 class="text-xl font-extrabold mb-2">${s.t}</h3>
+            <p class="text-sm opacity-85 mb-4">
+              📅 ${fmt(dates[i])}<br>
+              📍 ${s.l}
+            </p>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span>Ketersediaan Kuota</span>
+              <span>Sisa ${left[i]} / ${s.q}</span>
+            </div>
+            <progress max="${s.q}" value="${left[i]}" aria-label="Sisa kuota"></progress>
+            <div class="mt-4">
+              ${left[i]
+                ? `<button type="button" class="btn-primary w-full text-sm" data-s="${i}">Daftar Sesi Ini</button>`
+                : `<div class="flex gap-2"><button type="button" class="btn-primary w-full text-sm" disabled>Penuh</button><button type="button" class="btn-outline w-full text-sm" data-w="${i}">Antre</button></div>`
+              }
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const v = $('#sesi').value;
+      $('#sesi').innerHTML = '<option value="">Pilih sesi yang tersedia</option>' +
+        CONFIG.sessions.map((s, i) => `<option value="${i}" ${left[i] ? '' : 'disabled'}>${s.t}${left[i] ? '' : ' (Penuh)'}</option>`).join('');
+      $('#sesi').value = v && left[v] ? v : '';
+    }
+
+    let waitFor = '';
+    function pick(i) {
+      $('#sesi').value = left[i] ? i : '';
+      location.hash = 'daftar';
+      $('#daftar').scrollIntoView();
+    }
+
+    $('#cal').onclick = e => {
+      const d = e.target.dataset;
+      if (d.s) pick(+d.s);
+      if (d.w) {
+        waitFor = CONFIG.sessions[d.w].t;
+        $('#wll').textContent = 'Daftar tunggu: ' + waitFor;
+        $('#wle').focus();
+      }
+    };
+
+    /* SCHEMA.ORG JSON-LD UNTUK SEO */
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify(CONFIG.sessions.map((s, i) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: s.t,
+      startDate: dates[i].toISOString().slice(0, 10),
+      location: s.l,
+      organizer: 'TERRANOVA dan QAF UM Bandung',
+      isAccessibleForFree: true
+    })));
+    document.head.append(ld);
+
+    /* PENGIRIMAN FORMULIR */
+    async function send(type, data) {
+      if (!CONFIG.endpoint) return;
+      try {
+        await fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ type, ...data }) });
+      } catch (e) {
+        toast('Data tersimpan lokal, namun gagal terhubung ke server.');
+      }
+    }
+
+    $('#reg').onsubmit = e => {
+      e.preventDefault();
+      if ($('#hp').value) return;
+      const v = id => $('#' + id).value.trim();
+      const w = cleanPhone(v('wa_'));
+      const m = v('email').toLowerCase();
+      const i = v('sesi');
+
+      const er = {
+        nama: v('nama').length < 3 && 'Nama minimal 3 karakter.',
+        status: !v('status') && 'Pilih statusmu terlebih dahulu.',
+        asal: !v('asal') && 'Isi asal kampus atau instansi.',
+        wa_: !/^08\d{8,11}$/.test(w) && 'Gunakan format 08xx atau +628xx (10–13 digit).',
+        email: !isMail(m) && 'Masukkan alamat email yang valid.',
+        sesi: (i === '' || !left[i]) && 'Pilih sesi yang masih memiliki kuota.',
+        setuju: !$('#setuju').checked && 'Centang persetujuan data untuk melanjutkan.'
+      };
+
+      let bad;
+      for (const k in er) {
+        $('#e-' + k).textContent = er[k] || '';
+        $('#' + k).setAttribute('aria-invalid', !!er[k]);
+        if (er[k]) bad = bad || k;
+      }
+      if (bad) return $('#' + bad).focus();
+
+      if (S.reg.some(r => r.sesi === i && (r.wa === w || r.email === m))) {
+        return toast('Kamu sudah terdaftar di sesi ini. Sampai jumpa di kelas!');
+      }
+
+      const r = {
+        nama: v('nama'),
+        status: v('status'),
+        asal: v('asal'),
+        wa: w,
+        email: m,
+        sesi: i,
+        kode: 'AM-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        ...utm
+      };
+      S.reg.push(r);
+      S.last = r;
+      left[i]--;
+      send('daftar', r);
+      track('register_class_submit', { sesi: CONFIG.sessions[i].t });
+      e.target.reset();
+      calendar();
+      location.hash = 'terima-kasih';
+    };
+
+    $('#wl').onsubmit = e => {
+      e.preventDefault();
+      const m = $('#wle').value.trim().toLowerCase();
+      if (!isMail(m)) return $('#e-wle').textContent = 'Masukkan email yang valid.';
+      $('#e-wle').textContent = '';
+      if (S.wait.some(x => x.email === m && x.untuk === waitFor)) {
+        return toast('Email ini sudah tercatat dalam daftar tunggu.');
+      }
+      const r = { email: m, untuk: waitFor || 'TERRANOVA LITE', ...utm };
+      S.wait.push(r);
+      send('tunggu', r);
+      track('waitlist_submit');
+      e.target.reset();
+      toast('Berhasil! Emailmu masuk ke daftar tunggu.');
+    };
+
+    /* SURVEI 12 LANGKAH */
+    let si = 0, ans = [];
+    function survey() {
+      const el = $('#sv');
+      if (si >= 12) {
+        el.innerHTML = `
+          <div class="p-5 rounded-2xl border text-center" style="border-color: var(--leaf); background: rgba(47, 107, 58, 0.1);">
+            <div class="text-3xl mb-2">🌿</div>
+            <p class="font-bold text-lg">Terima kasih! Jawaban surveimu sudah tercatat.</p>
+            <p class="text-sm opacity-80 mt-1">Masukanmu sangat membantu kami merancang kurikulum agrowisata yang relevan.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const [t, k] = CONFIG.survey[si];
+      const o = k === 's' ? ['1', '2', '3', '4', '5'] : k;
+      el.innerHTML = `
+        <div class="mb-4">
+          <div class="flex justify-between text-xs font-bold mb-1.5 opacity-75">
+            <span>Langkah ${si + 1} dari 12</span>
+            <span>${Math.round((si / 12) * 100)}%</span>
+          </div>
+          <progress max="12" value="${si}" aria-label="Kemajuan survei"></progress>
+        </div>
+        <label for="sn" class="block font-bold text-lg mb-3">${t}</label>
+        ${k === 'n'
+          ? `<input id="sn" type="number" min="0" class="form-input max-w-xs" value="${esc(ans[si] || '')}" placeholder="Ketik angka...">`
+          : `<div class="${k === 's' ? 'grid grid-cols-5 gap-2' : ''}">${o.map(x => `<button type="button" class="opt-btn ${k === 's' ? 'justify-center !px-2' : ''}" aria-pressed="${ans[si] === x}">${x}</button>`).join('')}</div>`
+        }
+        <span class="text-xs font-bold text-red-600 dark:text-red-400 block min-h-[1.25rem] mt-2" id="se" role="alert"></span>
+        <div class="flex gap-3 mt-2">
+          <button type="button" class="btn-outline text-sm" id="sb" ${si ? '' : 'disabled'}>Kembali</button>
+          <button type="button" class="btn-primary text-sm" id="sx">${si === 11 ? 'Kirim Survei' : 'Lanjut'}</button>
+        </div>
+      `;
+
+      el.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {
+        ans[si] = b.textContent;
+        el.querySelectorAll('.opt-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+      });
+
+      $('#sb').onclick = () => { si--; survey(); };
+      $('#sx').onclick = () => {
+        if (k === 'n') {
+          const n = $('#sn').value;
+          ans[si] = n !== '' && +n >= (si ? 0 : 12) && (si || +n <= 85) ? n : '';
+        }
+        if (!ans[si]) return $('#se').textContent = 'Pilih atau isi jawaban yang sesuai terlebih dahulu.';
+        si++;
+        if (si === 12) {
+          const r = { jawaban: [...ans], ...utm };
+          S.survey.push(r);
+          send('survei', r);
+          track('survey_complete');
+        }
+        survey();
+      };
+    }
+
+    /* ROUTER & HALAMAN KONFIRMASI */
+    function copyFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('Tautan program berhasil disalin.');
+      } catch (err) {
+        toast('Salin tautan ini: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function route() {
+      const h = location.hash;
+      const ty = h === '#terima-kasih';
+      $('#main').hidden = ty;
+      $('#terima-kasih').hidden = !ty;
+
+      const d = $('#privasi');
+      if (h === '#privasi' && !d.open) {
+        d.showModal ? d.showModal() : d.setAttribute('open', '');
+      }
+
+      if (ty) {
+        const r = S.last;
+        $('#thanks').innerHTML = r ? `
+          <div class="text-5xl mb-3">🎉</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Terima kasih, ${esc(r.nama)}!</h2>
+          <p class="opacity-90 mb-4">Pendaftaranmu untuk <strong>${CONFIG.sessions[r.sesi].t}</strong> pada ${fmt(dates[r.sesi])} telah dicatat.</p>
+          <div class="p-4 rounded-2xl border inline-block mb-5" style="border-color: var(--gold); background: rgba(212, 155, 39, 0.14);">
+            <span class="text-xs uppercase font-bold block opacity-75">Kode Registrasi Peserta</span>
+            <strong class="text-2xl tracking-widest font-heading">${r.kode}</strong>
+          </div>
+          <p class="text-xs opacity-75 mb-6">Simpan kode registrasi di atas. Tim panitia akan menghubungi melalui WhatsApp sebelum acara dimulai.</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a class="btn-primary text-sm" href="#survei">Isi Survei 3 Menit</a>
+            <button type="button" class="btn-outline text-sm" id="share">Bagikan ke Teman</button>
+          </div>
+        ` : `
+          <h2 class="text-2xl font-extrabold mb-3">Belum ada data pendaftaran</h2>
+          <a class="btn-primary" href="#daftar">Kembali ke Formulir</a>
+        `;
+        scrollTo(0, 0);
+
+        if (r) {
+          $('#share').onclick = async () => {
+            const url = location.href.split('#')[0];
+            if (navigator.share) {
+              try {
+                await navigator.share({ title: 'Agro Muda | TERRANOVA × QAF', url });
+                return;
+              } catch (e) {
+                if (e.name === 'AbortError') return;
+              }
+            }
+            copyFallback(url);
+          };
+        }
+      } else if (h.length > 1) {
+        requestAnimationFrame(() => $(h)?.scrollIntoView?.());
+      }
+    }
+
+    addEventListener('hashchange', route);
+    $('#privasi').addEventListener('close', () => {
+      try { history.replaceState(null, '', location.pathname + location.search); }
+      catch (e) { location.hash = ''; }
+    });
+
+    /* RENDER FAQ & WHATSAPP */
+    $('#faqs').innerHTML = CONFIG.faq.map(f => `
+      <details class="py-3 group">
+        <summary class="cursor-pointer font-bold text-base list-none flex items-center justify-between gap-4 py-1">
+          <span>${f[0]}</span>
+          <span class="text-lg transition-transform duration-200 group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-sm sm:text-base opacity-85 pt-2 pb-1 leading-relaxed">${f[1]}</p>
+      </details>
+    `).join('');
+
+    $$('[data-wa]').forEach(b => b.onclick = () => {
+      track('whatsapp_click', { admin: b.textContent });
+      const n = CONFIG.wa[b.dataset.wa];
+      n ? open('https://wa.me/' + n + '?text=' + encodeURIComponent('Halo Admin, saya ingin bertanya tentang program Agro Muda.'), '_blank', 'noopener') : toast('Nomor WhatsApp admin akan segera dihubungkan sebelum peluncuran resmi.');
+    });
+
+    /* CONSENT & ANALYTICS OBSERVER */
+    const seen = new Set();
+    let io;
+    function observe() {
+      if (!window.IntersectionObserver) return;
+      io = new IntersectionObserver(es => es.forEach(e => {
+        const id = e.target.id;
+        if (!seen.has(id) && (e.intersectionRatio >= 0.45 || e.intersectionRect.height >= innerHeight * 0.45)) {
+          seen.add(id);
+          track('view_section', { section: id });
+        }
+      }), { threshold: [0, 0.25, 0.5] });
+      $$('#apa,#muda,#kuis,#kalender,#daftar,#survei,#terranova,#suara,#transparansi,#faq').forEach(s => io.observe(s));
+    }
+
+    $$('[data-c]').forEach(b => b.onclick = () => {
+      $('#consent').hidden = true;
+      S.consent = b.dataset.c === '1';
+      if (S.consent && !io) observe();
+    });
+
+    /* DEBUG PANEL */
+    let stat = { fps: 0, calls: 0, tri: 0, level: 0 };
+    function csv() {
+      const c = v => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+      const rows = [[...CONFIG.survey.map(x => x[0]), ...Object.keys(utm)], ...S.survey.map(r => [...r.jawaban, ...Object.keys(utm).map(k => r[k])])];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c).join(',')).join('\n')], { type: 'text/csv' }));
+      a.download = 'survei-agromuda.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 999);
+    }
+
+    function debug() {
+      const d = $('#debug');
+      if (d.hidden) return;
+      d.innerHTML = `
+        <div class="font-bold mb-2">FPS: ${stat.fps} · Draw: ${stat.calls} · Tri: ${stat.tri} · Hemat: Lv.${stat.level}</div>
+        <div class="flex gap-2 mb-2">
+          <button type="button" class="btn-primary !py-1 !px-2.5 !min-h-[32px] text-xs" id="dc">CSV Survei</button>
+          <button type="button" class="btn-outline !py-1 !px-2.5 !min-h-[32px] text-xs" id="df">Simulasi Penuh</button>
+        </div>
+        <pre class="whitespace-pre-wrap text-[11px] opacity-80">${esc(JSON.stringify(window.dataLayer || [], null, 1))}</pre>
+      `;
+      $('#dc').onclick = csv;
+      $('#df').onclick = () => { left[1] = 0; calendar(); };
+    }
+
+    addEventListener('keydown', e => {
+      if (e.shiftKey && e.code === 'KeyD' && !/INPUT|SELECT/.test(e.target.tagName)) {
+        $('#debug').hidden = !$('#debug').hidden;
+        debug();
+      }
+    });
+
+    /* INISIALISASI KOMPONEN 2D */
+    quiz();
+    calendar();
+    survey();
+    route();
+
+    /* ENGINE 3D THREE.JS (TAMAN AGROWISATA INTERAKTIF) */
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fx = $('#fx');
+    let on = false, W = null, raf = 0;
+
+    function setFx(v) {
+      on = v && !!W;
+      fx.textContent = 'Efek 3D: ' + (on ? 'Nyala' : 'Mati');
+      fx.setAttribute('aria-pressed', on);
+      if (W) W.c.hidden = !on;
+      $('#fallback').style.display = on ? 'none' : '';
+      cancelAnimationFrame(raf);
+      if (on) W.run();
+    }
+
+    function build() {
+      const T = THREE;
+      const c = document.createElement('canvas');
+      c.id = 'gl';
+      c.setAttribute('aria-hidden', 'true');
+      const R = new T.WebGLRenderer({ canvas: c, antialias: true });
+      const sc = new T.Scene();
+      const cam = new T.PerspectiveCamera(45, 1, 0.1, 100);
+      let pr = Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2);
+
+      const css = n => new T.Color(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
+      const col = {
+        leaf: css('--leaf'),
+        soil: css('--soil'),
+        gold: css('--gold'),
+        bg: css('--bg'),
+        sky: css('--sky'),
+        water: css('--water'),
+        red: new T.Color('#c8413b'),
+        green: new T.Color('#3f8f4a'),
+        lime: new T.Color('#b5d96b')
+      };
+
+      sc.background = col.sky;
+      const hemi = new T.HemisphereLight(0xffffff, col.soil, 0.78);
+      const sun = new T.DirectionalLight(0xfff0d0, 0.65);
+      sun.position.set(5, 8, 4);
+      sc.add(hemi, sun);
+
+      const M = k => new T.MeshLambertMaterial({ color: col[k], flatShading: true });
+      const add = (g, k, x, y, z) => {
+        const o = new T.Mesh(g, typeof k === 'string' ? M(k) : k);
+        o.position.set(x, y, z);
+        sc.add(o);
+        return o;
+      };
+      const box = (w, h, d) => new T.BoxGeometry(w, h, d);
+      const cone = (r, h, n = 6) => new T.ConeGeometry(r, h, n);
+      const ball = r => new T.IcosahedronGeometry(r, 0);
+      const cyl = (r, h) => new T.CylinderGeometry(r, r, h, 6);
+
+      // Terasering lahan
+      add(box(12, 0.6, 3), 'leaf', 0, -0.3, 2.5);
+      add(box(12, 1.2, 3), 'soil', 0, 0, -0.5);
+      add(box(12, 2, 3), 'leaf', 0, 0.4, -3.5);
+      add(box(1, 0.05, 3), 'gold', 0, 0.02, 2.5);
+      add(box(12, 0.05, 0.5), 'water', 0, 0.62, 0.75);
+
+      const d = new T.Object3D();
+      const crops = [
+        ['red', ball(0.17), 0, 2.5, 'Petak Stroberi'],
+        ['green', ball(0.25), 0.6, -0.5, 'Kebun Teh'],
+        ['lime', cone(0.16, 0.35), 1.4, -3.5, 'Sayuran Hidroponik']
+      ].map(([k, g, y, z, name]) => {
+        const m = new T.InstancedMesh(g, M(k), CONFIG.count.high / 3);
+        m.userData = { y, z, name };
+        sc.add(m);
+        return m;
+      });
+
+      function grow(s) {
+        crops.forEach(m => {
+          for (let i = 0; i < 30; i++) {
+            d.position.set(-5.2 + (i % 10) * 0.5 + (m.userData.y === 0.6 ? 5.7 : 0), m.userData.y + 0.18 * s, m.userData.z - 0.8 + Math.floor(i / 10) * 0.8);
+            d.scale.setScalar(s);
+            d.updateMatrix();
+            m.setMatrixAt(i, d.matrix);
+          }
+          m.instanceMatrix.needsUpdate = true;
+        });
+      }
+
+      const blobM = new T.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.18 });
+      const blob = (x, y, z, r) => add(new T.CircleGeometry(r, 10), blobM, x, y + 0.04, z).rotation.x = -Math.PI / 2;
+
+      [[-5, 0.6, 0.3], [5.3, 0, 3], [-4, 1.4, -4], [4.5, 1.4, -4.3]].forEach(([x, y, z]) => {
+        blob(x, y, z, 0.6);
+        add(cyl(0.1, 0.8), 'soil', x, y + 0.4, z);
+        add(ball(0.6), 'green', x, y + 1.1, z);
+      });
+
+      [-0.6, 0.6].forEach(x => [-0.4, 0.4].forEach(z => add(cyl(0.06, 1), 'soil', 3 + x, 1.1, z - 0.5)));
+      add(cone(1.2, 0.7, 4), 'gold', 3, 1.95, -0.5).rotation.y = Math.PI / 4;
+
+      const lamps = [-2, 0, 2].map(x => {
+        add(box(0.9, 0.7, 0.7), 'bg', x, 1.75, -4);
+        add(cone(0.75, 0.5, 4), 'soil', x, 2.35, -4).rotation.y = Math.PI / 4;
+        return add(box(0.25, 0.25, 0.05), new T.MeshBasicMaterial({ color: 0x333333 }), x, 1.75, -3.62);
+      });
+
+      [[-2, 0, 3.2], [2.2, 0, 2.8]].forEach(([x, y, z]) => {
+        blob(x, y, z, 0.3);
+        add(cyl(0.18, 0.55), 'gold', x, y + 0.35, z);
+        add(ball(0.18), 'soil', x, y + 0.82, z);
+      });
+
+      const basket = add(new T.CylinderGeometry(0.3, 0.22, 0.3, 8), 'soil', -1.5, 0.2, 3.4);
+      const clouds = [-4, 1, 5].map((x, i) => add(ball(0.6), 'bg', x, 4.5 + i * 0.3, -5));
+      clouds.forEach(o => o.scale.set(1.8, 0.6, 1));
+      const orb = add(ball(0.6), new T.MeshBasicMaterial({ color: col.gold }), 6, 6, -8);
+
+      const pg = new T.BufferGeometry(), pts = [];
+      for (let i = 0; i < 40; i++) pts.push(Math.random() * 10 - 5, Math.random() * 3 + 0.5, Math.random() * 7 - 4);
+      pg.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+      const flies = new T.Points(pg, new T.PointsMaterial({ color: col.gold, size: 0.08 }));
+      sc.add(flies);
+
+      const K = [
+        [0, 6, 12, 0, 0.5, 0],
+        [4, 7, 12, 0, 0.5, 0],
+        [-3, 3, 8, -2, 0.5, 1],
+        [-1, 2.5, 7, -1.5, 0.3, 2.8],
+        [1, 4, 3, 0, 1.8, -4],
+        [0, 9, 14, 2, 3, -4]
+      ].map(a => [new T.Vector3(...a.slice(0, 3)), new T.Vector3(...a.slice(3))]);
+
+      const P = new T.Vector3(), L = new T.Vector3(), look = new T.Vector3();
+      let mx = 0, my = 0, cur = 0;
+
+      function target() {
+        const m = innerHeight * 0.5;
+        const e = $$('[data-cam]').map(x => [x.getBoundingClientRect().top, +x.dataset.cam]);
+        let a = e[0][1], b = a, f = 0;
+        for (let i = 0; i < e.length; i++) {
+          if (e[i][0] <= m) {
+            a = e[i][1];
+            const n = e[i + 1] || e[i];
+            b = n[1];
+            f = Math.min(1, Math.max(0, (m - e[i][0]) / ((n[0] - e[i][0]) || 1)));
+          }
+        }
+        return a + (b - a) * f;
+      }
+
+      let g = -1, last = performance.now(), frames = 0, acc = 0, slow = 0;
+
+      function frame(t) {
+        if (!on || document.hidden) return;
+        raf = requestAnimationFrame(frame);
+        if ($('#main').hidden) return;
+
+        const goal = still ? 0 : target();
+        cur += (goal - cur) * (still ? 1 : 0.06);
+        const i = Math.min(4, Math.max(0, Math.floor(cur)));
+        const f = Math.min(1, Math.max(0, cur - i));
+
+        P.lerpVectors(K[i][0], K[i + 1][0], f);
+        L.lerpVectors(K[i][1], K[i + 1][1], f);
+
+        if (!still && cur < 1) {
+          const w = 1 - cur;
+          P.x += (Math.sin(t * 0.0002) * 2 + mx) * w;
+          P.y += my * w;
+        }
+        if (cam.aspect < 1) P.sub(L).multiplyScalar(1.4).add(L);
+        cam.position.copy(P);
+        look.copy(L);
+        cam.lookAt(look);
+
+        const s = cur > 1 && cur < 2.6 ? Math.max(0.25, Math.min(1, cur - 1)) : 1;
+        if (Math.abs(s - g) > 0.01) grow(g = s);
+
+        basket.visible = cur > 2.5;
+        lamps.forEach((l, n) => l.material.color.set(cur > 3.3 + n * 0.2 ? col.gold : 0x333333));
+
+        const dusk = Math.min(1, Math.max(0, cur - 4));
+        orb.position.y = 6 - dusk * 4.5;
+        sun.intensity = 0.65 - dusk * 0.3;
+        sc.background = col.sky.clone().lerp(col.soil, dusk * 0.5);
+
+        if (!still) {
+          flies.rotation.y = Math.sin(t * 0.0001) * 0.3;
+          clouds.forEach((o, n) => o.position.x = (n * 4.5 - 4) + Math.sin(t * 0.0001 + n));
+        }
+
+        R.render(sc, cam);
+        stat.calls = R.info.render.calls;
+        stat.tri = R.info.render.triangles;
+
+        frames++;
+        acc += Math.min(t - last, 250);
+        last = t;
+        if (acc >= 1000) {
+          stat.fps = Math.round(frames * 1000 / acc);
+          slow = stat.fps < 45 ? slow + 1 : 0;
+          if (slow >= 2 && stat.level < 4) {
+            const l = ++stat.level;
+            if (l === 1) R.setPixelRatio(pr = 1);
+            if (l === 2) flies.visible = false;
+            if (l === 3) crops.forEach(m => m.count = 15);
+            if (l === 4) clouds.forEach(o => o.visible = false);
+            slow = 0;
+          }
+          frames = acc = 0;
+          debug();
+        }
+      }
+
+      function size() {
+        R.setPixelRatio(pr);
+        R.setSize(innerWidth, innerHeight, false);
+        cam.aspect = innerWidth / innerHeight;
+        cam.updateProjectionMatrix();
+      }
+
+      const ray = new T.Raycaster(), v = new T.Vector2();
+      function hit(e) {
+        v.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+        if (!still) { mx = v.x; my = v.y * 0.5; }
+        if (!on || e.target.closest('.glass-card,header,button,a')) return;
+        ray.setFromCamera(v, cam);
+        const h = ray.intersectObjects(crops)[0];
+        if (h) toast('🌱 ' + h.object.userData.name);
+      }
+
+      addEventListener('pointermove', hit, { passive: true });
+      addEventListener('pointerdown', hit, { passive: true });
+      addEventListener('resize', size);
+      document.addEventListener('visibilitychange', () => {
+        cancelAnimationFrame(raf);
+        if (on && !document.hidden) W.run();
+      });
+      c.addEventListener('webglcontextlost', e => { e.preventDefault(); setFx(false); });
+      c.addEventListener('webglcontextrestored', () => setFx(true));
+      addEventListener('pagehide', e => {
+        if (e.persisted) return;
+        cancelAnimationFrame(raf);
+        sc.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+        R.dispose();
+      });
+
+      grow(1);
+      size();
+      document.body.prepend(c);
+      return {
+        c,
+        run() {
+          last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+      };
+    }
+
+    function load3D(then) {
+      if (W) return then();
+      if (window.THREE) {
+        try {
+          W = build();
+          then();
+        } catch (e) {
+          console.warn(e);
+          setFx(false);
+          toast('Efek 3D tidak tersedia di perangkat ini.');
+        }
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      s.onload = () => window.THREE && load3D(then);
+      s.onerror = () => toast('Efek 3D gagal dimuat. Halaman tetap berfungsi normal.');
+      document.head.append(s);
+    }
+
+    fx.onclick = () => on ? setFx(false) : load3D(() => setFx(true));
+    const weak = (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2;
+    if (CONFIG.enable3D && !weak && window.WebGLRenderingContext) {
+      addEventListener('load', () => setTimeout(() => load3D(() => setFx(true)), 250));
+    }
+  </script>
+</body>
+</html>
