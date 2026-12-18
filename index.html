@@ -498,6 +498,48 @@
       </blockquote>
     </section>
 
+    <!-- KEGIATAN QAF: KOLABORASI POTENSIAL DENGAN AGROWISATA -->
+    <section id="qaf-journey" class="max-w-5xl mx-auto px-4 py-12" data-cam="4">
+      <div class="glass-card p-6 sm:p-8 mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-widest opacity-70">Pengalaman QAF di Alam</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">QAF Journey Go To Allah</h2>
+        <p class="text-sm sm:text-base opacity-85 mt-3">
+          Dilaksanakan pada Minggu, 29 November 2026 di Taman Hutan Raya Ir. H. Djuanda, kegiatan ini memadukan tracking, diskusi, salat berjamaah, dan menikmati alam bersama sebagai ruang tadabur serta penguatan ukhuwah.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-[1.1fr_0.9fr] gap-5 items-start">
+        <article class="glass-card overflow-hidden">
+          <div class="grid sm:grid-cols-2 gap-3 p-3">
+            <figure class="m-0">
+              <img src="assets/qaf-journey-20261129.jpg" alt="Peserta QAF Journey saat berada di kawasan hutan" class="w-full h-72 object-cover rounded-xl">
+              <figcaption class="px-1 pt-2 text-xs font-bold opacity-75">Dokumentasi kegiatan · 29 November 2026</figcaption>
+            </figure>
+            <figure class="m-0">
+              <img src="assets/qaf-journey-flyer-20261129.jpg" alt="Flyer Rihlah QAF Journey Go To Allah" class="w-full h-72 object-contain rounded-xl bg-white">
+              <figcaption class="px-1 pt-2 text-xs font-bold opacity-75">Flyer QAF Journey Go To Allah</figcaption>
+            </figure>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-extrabold mb-3">Rangkaian kegiatan</h3>
+            <ul class="space-y-2 text-sm sm:text-base opacity-90">
+              <li>Tracking menyusuri kawasan hutan sebagai pengalaman mengenali keagungan ciptaan Allah.</li>
+              <li>Diskusi dan sesi berbagi sebagai ruang refleksi bersama.</li>
+              <li>Salat berjamaah di tengah suasana alam yang tenang.</li>
+              <li>Menikmati alam bersama untuk mempererat kebersamaan dan rasa syukur.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="glass-card p-6 sm:p-7">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4" style="background: var(--gold); color: #1c2618;">Korelasi Agrowisata</span>
+          <p class="text-sm sm:text-base opacity-90 leading-relaxed">
+            Pengalaman QAF Journey sejalan dengan konsep agrowisata TERRANOVA yang menjadikan alam sebagai ruang belajar dan pengalaman bermakna. Format kunjungan yang terencana dapat menghubungkan tadabur alam dengan pemahaman ekosistem, siklus produksi pangan, etika pengunjung, dan pentingnya menjaga kelestarian lingkungan. Dengan pendekatan ini, agrowisata tidak hanya menjadi kegiatan rekreatif, tetapi juga sarana pendidikan lingkungan, penguatan nilai syukur, serta pengenalan peluang pengembangan usaha dan pemberdayaan masyarakat berbasis alam dan pertanian.
+          </p>
+        </aside>
+      </div>
+    </section>
+
     <!-- KUIS INTERAKTIF -->
     <section id="kuis" class="max-w-5xl mx-auto px-4 py-12" data-cam="2">
       <div class="glass-card p-6 sm:p-8">
@@ -1220,7 +1262,7 @@
           track('view_section', { section: id });
         }
       }), { threshold: [0, 0.25, 0.5] });
-      $$('#apa,#muda,#kuis,#kalender,#daftar,#survei,#terranova,#suara,#transparansi,#faq').forEach(s => io.observe(s));
+      $$('#apa,#muda,#qaf-journey,#kuis,#kalender,#daftar,#survei,#terranova,#suara,#transparansi,#faq').forEach(s => io.observe(s));
     }
 
     $$('[data-c]').forEach(b => b.onclick = () => {
